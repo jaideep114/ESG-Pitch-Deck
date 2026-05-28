@@ -1,0 +1,366 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #f8fbff;
+  background: #06111f;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 128px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(67, 223, 255, 0.28);
+  color: #ffffff;
+}
+
+.deck-scrollbar {
+  scrollbar-color: rgba(67, 223, 255, 0.45) rgba(255, 255, 255, 0.08);
+}
+
+.deck-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.deck-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.deck-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(67, 223, 255, 0.46);
+  border-radius: 999px;
+}
+
+.nav-scrollbar {
+  scrollbar-width: none;
+}
+
+.nav-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.parallax-bg {
+  position: relative;
+  isolation: isolate;
+}
+
+.parallax-bg::before {
+  content: '';
+  position: fixed;
+  inset: -12%;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(67, 223, 255, 0.14), transparent 28%),
+    radial-gradient(circle at 82% 34%, rgba(37, 99, 255, 0.12), transparent 24%),
+    radial-gradient(circle at 58% 82%, rgba(70, 232, 132, 0.1), transparent 25%);
+  transform: translate3d(0, calc(var(--scroll-y, 0) * -0.015px), 0);
+}
+
+.hero-particles {
+  background-image:
+    radial-gradient(circle at 12% 22%, rgba(67, 223, 255, 0.24) 0 1px, transparent 2px),
+    radial-gradient(circle at 74% 18%, rgba(70, 232, 132, 0.22) 0 1px, transparent 2px),
+    radial-gradient(circle at 52% 74%, rgba(37, 99, 255, 0.22) 0 1px, transparent 2px);
+  background-size: 80px 80px, 120px 120px, 96px 96px;
+  animation: particle-drift 22s linear infinite;
+}
+
+.keyword-tag {
+  animation: keyword-float 6s ease-in-out infinite;
+}
+
+.fragment-object {
+  animation: fragment-drift ease-in-out infinite alternate;
+}
+
+.flow-line::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  top: 0;
+  width: 5px;
+  height: 72px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, transparent, rgba(67, 223, 255, 0.9), rgba(70, 232, 132, 0.6), transparent);
+  animation: flow-drop 4.2s ease-in-out infinite;
+}
+
+.flywheel {
+  animation: flywheel-turn 28s linear infinite;
+}
+
+.form-fill-row {
+  position: relative;
+  overflow: hidden;
+}
+
+.form-fill-row::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(67, 223, 255, 0.14), rgba(70, 232, 132, 0.16), transparent);
+  animation: form-fill 6.6s ease-in-out infinite;
+}
+
+.form-fill-row:nth-child(2)::after {
+  animation-delay: 0.35s;
+}
+
+.form-fill-row:nth-child(3)::after {
+  animation-delay: 0.7s;
+}
+
+.form-fill-row:nth-child(4)::after {
+  animation-delay: 1.05s;
+}
+
+.form-fill-row:nth-child(5)::after {
+  animation-delay: 1.4s;
+}
+
+.form-fill-row:nth-child(6)::after {
+  animation-delay: 1.75s;
+}
+
+.form-fill-row:nth-child(7)::after {
+  animation-delay: 2.1s;
+}
+
+.form-dashboard-card {
+  animation: dashboard-materialize 6.6s ease-in-out infinite;
+}
+
+.dashboard-float {
+  animation: dashboard-float 6.8s ease-in-out infinite;
+}
+
+.dashboard-float:nth-child(2n) {
+  animation-delay: 0.6s;
+}
+
+.dashboard-float:nth-child(3n) {
+  animation-delay: 1.1s;
+}
+
+.pressure-map::before,
+.pressure-map::after {
+  content: '';
+  position: absolute;
+  inset: 15%;
+  border: 1px solid rgba(67, 223, 255, 0.12);
+  border-radius: 999px;
+}
+
+.pressure-map::after {
+  inset: 25%;
+  border-color: rgba(70, 232, 132, 0.12);
+}
+
+.command-stage::before,
+.ecosystem-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(67, 223, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(67, 223, 255, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 50% 50%, rgba(67, 223, 255, 0.14), transparent 46%);
+  background-size: 44px 44px, 44px 44px, 100% 100%;
+  transform: perspective(900px) rotateX(56deg) translateY(22%);
+  transform-origin: center bottom;
+  opacity: 0.58;
+}
+
+.command-stage::after,
+.ecosystem-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 26%, rgba(6, 17, 31, 0.12) 45%, rgba(6, 17, 31, 0.66) 100%),
+    linear-gradient(135deg, rgba(67, 223, 255, 0.05), transparent 45%, rgba(70, 232, 132, 0.06));
+  pointer-events: none;
+}
+
+.enterprise-connector {
+  opacity: 0.18;
+  transition: opacity 0.6s ease, filter 0.6s ease;
+}
+
+.enterprise-connector-active {
+  opacity: 1;
+  filter: drop-shadow(0 0 12px rgba(67, 223, 255, 0.75));
+  animation: connector-dash 3.4s linear infinite;
+}
+
+.data-particle {
+  position: absolute;
+  z-index: 25;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #43dfff;
+  box-shadow: 0 0 18px rgba(67, 223, 255, 0.9);
+  opacity: 0;
+  transform: translate(-50%, -50%);
+}
+
+.data-particle-active {
+  opacity: 1;
+  animation: data-pulse 2.8s ease-in-out infinite;
+}
+
+.ecosystem-stage .ecosystem-node:nth-of-type(2n) {
+  animation-delay: 0.2s;
+}
+
+@keyframes particle-drift {
+  0% {
+    background-position: 0 0, 0 0, 0 0;
+  }
+  100% {
+    background-position: 160px 80px, -120px 120px, 96px -96px;
+  }
+}
+
+@keyframes keyword-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(8px, -10px, 0);
+  }
+}
+
+@keyframes fragment-drift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(18px, -24px, 0) rotate(3deg);
+  }
+  100% {
+    transform: translate3d(-14px, 18px, 0) rotate(-4deg);
+  }
+}
+
+@keyframes flow-drop {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  18%,
+  72% {
+    opacity: 1;
+  }
+  86% {
+    transform: translateY(calc(100vh - 280px));
+    opacity: 0;
+  }
+}
+
+@keyframes flywheel-turn {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes form-fill {
+  0%,
+  20% {
+    transform: translateX(-100%);
+  }
+  58%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes dashboard-materialize {
+  0%,
+  45% {
+    opacity: 0.45;
+    transform: translateY(10px) scale(0.98);
+  }
+  65%,
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dashboard-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes connector-dash {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -72;
+  }
+}
+
+@keyframes data-pulse {
+  0%,
+  100% {
+    opacity: 0.24;
+    transform: translate(-50%, -50%) scale(0.72);
+  }
+  48% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.34);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-particles,
+  .keyword-tag,
+  .fragment-object,
+  .flow-line::after,
+  .flywheel,
+  .form-fill-row::after,
+  .form-dashboard-card,
+  .dashboard-float,
+  .enterprise-connector-active,
+  .data-particle-active {
+    animation: none;
+  }
+}

@@ -1,0 +1,15 @@
+export const navItems = [
+  { id: 'hero', label: 'Overview' },
+  { id: 'esg-pressure', label: 'ESG Pressure' },
+  { id: 'brsr-challenge', label: 'BRSR' },
+  { id: 'current-process', label: 'Manual Process' },
+  { id: 'fragmented-data', label: 'Data Challenge' },
+  { id: 'dfos-solution', label: 'Df-OS Solution' },
+  { id: 'automation-cycle', label: 'Automation' },
+  { id: 'plant-digitization', label: 'Plant Layer' },
+  { id: 'module-explorer', label: 'Modules' },
+  { id: 'dashboard-showcase', label: 'Dashboards' },
+  { id: 'enterprise-command-center', label: 'Enterprise' },
+  { id: 'partner-model', label: 'Partners' },
+  { id: 'business-impact', label: 'Impact' },
+] as const;
